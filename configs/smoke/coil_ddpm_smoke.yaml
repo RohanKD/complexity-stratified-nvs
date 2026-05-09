@@ -1,0 +1,57 @@
+project:
+  name: grokking_rotation
+  run_name: coil_ddpm_smoke
+  seed: 42
+  output_root: runs
+
+data:
+  dataset: coil100
+  image_size: 64
+  num_workers: 2
+  pin_memory: false
+
+model:
+  type: conditional_ddpm
+  image_size: 64
+  base_channels: 32
+  channel_mult: [1, 2, 2]
+  num_res_blocks: 1
+  attention_resolutions: [8]
+  dropout: 0.0
+  conditioning:
+    source_mode: concat
+    delta_mode: sincos
+    fusion: adagn
+  diffusion:
+    train_timesteps: 100
+    schedule: cosine
+    prediction_type: epsilon
+    sample_method: ddim
+    ddim_steps_eval: 10
+
+training:
+  max_steps: 100
+  batch_size: 4
+  lr: 2.0e-4
+  optimizer: adamw
+  weight_decay: 1.0e-4
+  grad_clip_norm: 1.0
+  amp: false
+  ema: false
+  log_interval: 10
+  eval_interval: 50
+  checkpoint_interval: 50
+  figure_interval: 50
+  resume: none
+
+evaluation:
+  metrics:
+    - mse
+    - ssim
+  condition_modes:
+    - correct
+    - shuffled
+  qualitative:
+    n_q1: 2
+    n_q4: 2
+    save_predictions: false

@@ -1,0 +1,23 @@
+project:
+  name: grokking_rotation
+  run_name: coil_baselines_smoke
+  seed: 42
+  output_root: results/baselines
+
+data:
+  dataset: coil100
+  image_size: 64
+
+baselines:
+  - copy_source
+  - nearest_neighbor_source_retrieval
+
+retrieval:
+  metric: lpips_alex
+  n_neighbors: 1
+
+evaluation:
+  metrics:
+    - mse
+    - ssim
+    - lpips_alex
