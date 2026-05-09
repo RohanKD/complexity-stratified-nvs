@@ -1,6 +1,6 @@
 # Complexity-Stratified Evaluation Reveals Shortcut Regimes in Rotational Novel View Synthesis
 
-**Rohan Dalal** (Georgia Tech) · **Harrison Lee** (Stanford) · **Irene Tang** (MIT)
+**Rohan Dalal** (Georgia Tech) · **Han (Harrison) Lee** (Stanford) · **Irene Tang** (MIT)
 
 *FoGen Workshop, ICML 2026*
 
